@@ -2707,7 +2707,7 @@ window.EULER_CONFIG = { url: "https://qicvehmdaxkxtssbqwld.supabase.co", key: "s
     w = normWord(w);
     if (!piPool()[w] || piBanned().has(w)) return false;
     var now = Date.now(), last = S.piLastTap[w] || 0;
-    if (now - last < (force ? 700 : 1500)) return false;
+    if (now - last < (force ? 700 : 120)) return false;
     S.piLastTap[w] = now;
     S.piTaps.push([w, now]);
     if (S.piTaps.length > 400) S.piTaps.shift();
@@ -2757,8 +2757,8 @@ window.EULER_CONFIG = { url: "https://qicvehmdaxkxtssbqwld.supabase.co", key: "s
     for (var i = 0; i < box.children.length; i++) {
       var b = box.children[i].firstChild, w = b.dataset.tapw, mt = mineTap[w] || 0;
       b.lastChild.textContent = "+" + w.length + " pts each" + (counts[w] ? " · tapped " + counts[w] : "");
-      b.classList.toggle("hit", now - mt < 1500);
-      b.classList.toggle("buzz", !!recent[w] && recent[w] > mt && now - mt >= 1500);
+      b.classList.toggle("hit", now - mt < 450);
+      b.classList.toggle("buzz", !!recent[w] && recent[w] > mt && now - mt >= 450);
     }
     // what others just heard
     var heard = Object.keys(recent).filter(function (w) { return C.pool[w] && !C.banned.has(w) && mine.indexOf(w) === -1; })
