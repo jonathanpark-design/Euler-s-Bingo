@@ -275,7 +275,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .piSteps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
 
 .hostgrid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.cohort-head { align-items: center; }
+.cohort-head { flex-direction: row; align-items: center; gap: 12px; }
+.cohort-head > .btn { flex: none; }
 .cohort-head > div { flex: 1; min-width: 0; }
 .infobtn { appearance: none; flex: none; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); font: italic 700 20px var(--font-display); cursor: pointer; }
 .infobtn:hover { background: var(--ink); color: var(--bg); }
@@ -407,7 +408,10 @@ h1 a { display: inline-flex; align-items: center; gap: 0.3em; }
 .joinsep { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line); }
 .joinsep h3 { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--muted); }
 .recent li.confirming button { width: 100%; justify-content: center; text-align: center; }
-button.btn.xdel { flex: 0 0 auto; width: 44px; min-height: 44px; padding: 0; font-size: 22px; line-height: 1; text-align: center; color: var(--muted); }
+button.btn.xdel { flex: 0 0 auto; width: 52px; min-height: 52px; padding: 0; font-size: 32px; line-height: 1; text-align: center; color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.recent li.confirming button.btn.danger, .person.confirming button.btn.danger { flex: 1; }
+.recent li.confirming button.keep, .person.confirming button.keep { flex: 0 0 auto; width: auto; min-width: 84px; }
 button.btn.xdel:hover:not(:disabled) { color: var(--danger); border-color: var(--danger); }
 .recent li { display: flex; gap: 8px; align-items: center; }
 .recent button { flex: 1; text-align: left; }
@@ -473,7 +477,7 @@ window.EULER_CONFIG = { url: "https://qicvehmdaxkxtssbqwld.supabase.co", key: "s
       </div>
       <div class="joinsep"><h3>Have a code?</h3>
       <div class="row">
-        <label for="joinCode"><span>Code</span>
+        <label for="joinCode"><span class="sr">Code</span>
           <input type="text" id="joinCode" maxlength="40" placeholder="Enter code" autocomplete="off">
         </label>
         <button class="btn" id="joinBtn" type="button">Join</button>
@@ -508,15 +512,8 @@ window.EULER_CONFIG = { url: "https://qicvehmdaxkxtssbqwld.supabase.co", key: "s
         <div class="rw"><div><strong>Daily spin</strong><small id="spinSub"></small></div><button class="btn primary" id="spinBtn" type="button">Spin</button></div>
         <div class="wheelwrap" id="wheelWrap"><div class="wheelbox"><svg id="wheelSvg" viewBox="0 0 200 200" role="img" aria-label="Prize wheel"></svg><i class="wptr" aria-hidden="true"></i></div></div>
         <div class="rw"><div><strong>Weekly gift</strong><small id="weeklySub"></small></div><button class="btn primary" id="weeklyBtn" type="button">Open</button></div>
-        <div class="rw"><div><strong>Watch an ad</strong><small id="adSub"></small></div><button class="btn" id="adBtn" type="button">Watch</button></div>
       </div>
       <div class="spinres" id="spinResult" aria-live="polite" hidden></div>
-      <div class="adbox" id="adBox" hidden>
-        <strong>Sponsor slot</strong>
-        <p>Placeholder while real ads are being set up.</p>
-        <p id="adCountRow">Reward in <b id="adCount">8</b>s</p>
-        <button class="btn primary" id="adClaim" type="button" hidden>Claim coins</button>
-      </div>
     </div>
     <div class="sheet gsave" id="gsave" hidden>
       <p id="gStatus"></p>
@@ -798,6 +795,7 @@ window.EULER_CONFIG = { url: "https://qicvehmdaxkxtssbqwld.supabase.co", key: "s
   <footer class="foot">
     <div><strong>Prof Says</strong> · Free class games</div>
     <p>© 2026 Prof Says. Not affiliated with or endorsed by any university or instructor.</p>
+    <p><a href="how-to-play.html">How to play</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a></p>
     <p>Free to play. No purchase, wagers or prizes. Coins are play money with no cash value. Instructors may ask for their class to be removed at any time.</p>
   </footer>
 </div>
@@ -957,8 +955,12 @@ window.EULER_CONFIG = { url: "https://qicvehmdaxkxtssbqwld.supabase.co", key: "s
           c.type = "button";
           c.addEventListener("click", function () { clearTimeout(delTimer); deleteCohort(x.slug, c, null, true); });
           li.appendChild(c);
+          var k = el("button", "btn keep", "Cancel");
+          k.type = "button";
+          k.addEventListener("click", function () { clearTimeout(delTimer); renderRecent(); });
+          li.appendChild(k);
           clearTimeout(delTimer);
-          delTimer = setTimeout(renderRecent, 4000);
+          delTimer = setTimeout(renderRecent, 8000);
         });
         li.appendChild(d);
       }
@@ -979,11 +981,17 @@ window.EULER_CONFIG = { url: "https://qicvehmdaxkxtssbqwld.supabase.co", key: "s
       btn.dataset.label = btn.textContent;
       btn.textContent = btn.id === "deleteBtn" ? "Tap again to delete for everyone" : "Click again to delete";
       clearTimeout(delTimer);
-      delTimer = setTimeout(function () { delete btn.dataset.confirm; btn.textContent = btn.dataset.label; }, 4000);
+      var undo = el("button", "btn keep", "Cancel");
+      undo.type = "button";
+      var disarm = function () { clearTimeout(delTimer); delete btn.dataset.confirm; if (btn.dataset.label) btn.textContent = btn.dataset.label; if (undo.parentNode) undo.parentNode.removeChild(undo); };
+      undo.addEventListener("click", disarm);
+      btn.parentNode.insertBefore(undo, btn.nextSibling);
+      delTimer = setTimeout(disarm, 8000);
       return;
     }
     delete btn.dataset.confirm;
     clearTimeout(delTimer);
+    if (btn.nextSibling && btn.nextSibling.classList && btn.nextSibling.classList.contains("keep")) btn.parentNode.removeChild(btn.nextSibling);
     try {
       await S.db.doc("cohorts/" + slug).update({ deleted: true, deletedAt: Date.now() });
     } catch (e) {
@@ -1253,7 +1261,7 @@ window.EULER_CONFIG = { url: "https://qicvehmdaxkxtssbqwld.supabase.co", key: "s
     var list = $("promptList");
     list.textContent = "";
     var limit = S.deck ? S.deck.length : (parseInt($("deckSize").value, 10) || DECK_SIZE);
-    var shown = S.showAllPrompts ? items : items.slice(0, 12);
+    var shown = items;
     shown.forEach(function (it, idx) {
       if (idx === limit) list.appendChild(el("li", "cut", "Below the line: not used on cards"));
       if (S.editing === it.id && isMod()) { list.appendChild(editRow(it)); return; }
@@ -1277,8 +1285,7 @@ window.EULER_CONFIG = { url: "https://qicvehmdaxkxtssbqwld.supabase.co", key: "s
       list.appendChild(li);
     });
     var mb = $("morePrompts");
-    mb.hidden = items.length <= 12;
-    mb.textContent = S.showAllPrompts ? "Show fewer prompts" : "Show all " + items.length + " prompts (top 12 shown)";
+    mb.hidden = true;
     var used = S.prompts.filter(function (p) { return p.by === S.me.id; }).length;
     $("pitchCount").textContent = used + " of " + MAX_PITCH + " pitches used. " + S.prompts.length + " pitched by the class so far.";
     var host = isHost();
@@ -1712,7 +1719,9 @@ window.EULER_CONFIG = { url: "https://qicvehmdaxkxtssbqwld.supabase.co", key: "s
         li.classList.add("confirming");
         var c = el("button", "btn danger", "Tap to remove " + name);
         c.type = "button"; c.dataset.kick = id;
-        li.appendChild(c); ul.appendChild(li); return;
+        var kp = el("button", "btn keep", "Cancel");
+        kp.type = "button"; kp.dataset.keep = "1";
+        li.appendChild(c); li.appendChild(kp); ul.appendChild(li); return;
       }
       li.appendChild(el("span", "av", name.charAt(0).toUpperCase()));
       var pn = el("span", "pn", name + (id === S.me.id ? " (you)" : ""));
@@ -1737,11 +1746,12 @@ window.EULER_CONFIG = { url: "https://qicvehmdaxkxtssbqwld.supabase.co", key: "s
     renderMembers();
   });
   $("membersList").addEventListener("click", async function (e) {
+    if (e.target.closest("[data-keep]")) { S.rmConfirm = null; clearTimeout(rmT); renderMembers(); return; }
     var k = e.target.closest("[data-kick]");
     if (k) {
       var kid = k.dataset.kick;
       if (!isMod() || !guardWrite() || !canRemove(kid)) return;
-      if (S.rmConfirm !== kid) { S.rmConfirm = kid; clearTimeout(rmT); rmT = setTimeout(function () { S.rmConfirm = null; renderMembers(); }, 4000); renderMembers(); return; }
+      if (S.rmConfirm !== kid) { S.rmConfirm = kid; clearTimeout(rmT); rmT = setTimeout(function () { S.rmConfirm = null; renderMembers(); }, 8000); renderMembers(); return; }
       S.rmConfirm = null; clearTimeout(rmT);
       try { await S.db.doc("cohorts/" + S.slug + "/kick/" + kid).set({ by: S.me.id, at: Date.now() }); pop("Removed from the cohort."); } catch (err) { writeFailed(err); }
       return;
@@ -2964,6 +2974,7 @@ window.EULER_CONFIG = { url: "https://qicvehmdaxkxtssbqwld.supabase.co", key: "s
     var code = $("joinCode").value.trim().toLowerCase();
     if (code.indexOf("#") !== -1) code = code.split("#").pop();
     if (!/^[a-z0-9-]{3,40}$/.test(code)) { setStatus("Codes use letters, numbers and dashes. Check what your host sent you."); return; }
+    $("joinCode").value = "";
     location.hash = code;
   }
   $("joinBtn").addEventListener("click", joinByCode);
@@ -3331,11 +3342,6 @@ window.EULER_CONFIG = { url: "https://qicvehmdaxkxtssbqwld.supabase.co", key: "s
     $("weeklyBtn").disabled = got;
     $("weeklyBtn").textContent = got ? "Opened" : "Open";
     $("weeklySub").textContent = got ? "Next gift " + untilMonday() + "." : "A free backdrop, once a week.";
-    // ad
-    var used = W.adDay === today ? W.adN : 0;
-    $("adBtn").disabled = used >= AD_MAX || !!adTimer;
-    $("adBtn").textContent = used >= AD_MAX ? "Done today" : "Watch · +" + AD_COINS;
-    $("adSub").textContent = (AD_MAX - Math.min(used, AD_MAX)) + " of " + AD_MAX + " left today.";
     // themes
     if (!$("shopPage").hidden) {
       var grid = $("themeGrid");
@@ -3530,28 +3536,6 @@ window.EULER_CONFIG = { url: "https://qicvehmdaxkxtssbqwld.supabase.co", key: "s
       shopMsg("You own every free-gift backdrop. +" + WEEKLY_COINS + " coins instead.", true);
     }
     saveWallet();
-  });
-  $("adBtn").addEventListener("click", function () {
-    var today = dayKey();
-    if (adTimer || (W.adDay === today && W.adN >= AD_MAX)) return;
-    var left = AD_WAIT;
-    var box = $("adBox"); box.hidden = false;
-    $("adCount").textContent = String(left);
-    $("adClaim").hidden = true; $("adCountRow").hidden = false;
-    adTimer = setInterval(function () {
-      left--;
-      $("adCount").textContent = String(left);
-      if (left <= 0) { clearInterval(adTimer); adTimer = null; $("adCountRow").hidden = true; $("adClaim").hidden = false; renderShop(); }
-    }, 1000);
-    renderShop();
-  });
-  $("adClaim").addEventListener("click", function () {
-    var today = dayKey();
-    if (W.adDay !== today) { W.adDay = today; W.adN = 0; }
-    if (W.adN >= AD_MAX) return;
-    W.adN++; earn(AD_COINS); saveWallet();
-    $("adBox").hidden = true;
-    shopMsg("+" + AD_COINS + " coins", true);
   });
   function openShop() {
     S.shopFrom = S.slug && S.cohort ? S.slug : null;
