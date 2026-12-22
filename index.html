@@ -302,7 +302,14 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .tprev i { border: 1px solid; border-radius: 1px; display: block; }
 .acct { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; margin-top: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); }
 .acct:not(:has(> .userbadge:not([hidden]), > .gsave:not([hidden]))) { display: none; }
-.acct .gsave { border-top: 0; padding-top: 0; }
+.acct { align-self: stretch; gap: 8px; padding: 12px 14px; }
+.acct .userbadge { background: none; border: 0; padding: 0; font-size: 15px; color: var(--ink); align-self: flex-start; }
+.acct .userbadge .ubrow { gap: 10px; }
+.acct .userbadge .ubcheck { width: 24px; height: 24px; border-radius: 50%; font-size: 13px; background: var(--ok-ink); }
+.acct .userbadge .linkbtn { font-size: 13px; color: var(--muted); }
+.acct .gsave { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; width: 100%; border-top: 1px solid var(--line); padding-top: 8px; }
+.acct .gsave p { flex: 1 1 180px; min-width: 0; overflow-wrap: anywhere; }
+.acct button.btn#gOut { border: 0; background: none; padding: 4px 0; font-size: 13px; font-weight: 600; text-decoration: underline; color: var(--muted); }
 .gsave { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .gsave p { margin: 0; font-size: 13px; color: var(--muted); }
 .gsave .actions .linkbtn { font-size: 13px; }
@@ -3791,7 +3798,7 @@ window.EULER_CONFIG = { url: "https://qicvehmdaxkxtssbqwld.supabase.co", key: "s
       if (!u) { row.hidden = true; return; }
       var google = (u.identities || []).some(function (i) { return i.provider === "google"; });
       row.hidden = false;
-      $("gStatus").textContent = google ? "Progress saved to Google" + (u.email ? " (" + u.email + ")" : "") + "." : "Playing on this device only. Clear your browser data and your coins are gone.";
+      $("gStatus").textContent = google ? "Saved to Google" + (u.email ? " \u00B7 " + u.email : "") : "Playing on this device only. Clear your browser data and your coins are gone.";
       $("gLink").hidden = google; $("gSignin").hidden = google; $("gOut").hidden = !google;
       $("gLink").textContent = "Save with Google";
     } catch (e) { row.hidden = true; }
