@@ -1,21 +1,43 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How to play · Prof Says</title><meta name="description" content="Rules for Euler's Bingo, Pi's Point Rush and Avogadro's Number, the free class games on Prof Says."><link rel="canonical" href="https://profsays.ca/how-to-play.html">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>body{font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;max-width:640px;margin:0 auto;padding:24px 16px 64px;color:#1a1a1f;background:#fbfaf7}h1,h2{font-family:Bitter,Georgia,serif;line-height:1.2}a{color:#1a1a1f}nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 20px;font-size:15px}.go{display:inline-block;margin-top:8px;padding:12px 20px;border:2px solid #1a1a1f;border-radius:4px;background:#ffc83d;font-weight:700;text-decoration:none}@media(prefers-color-scheme:dark){body{background:#141418;color:#eee}a{color:#eee}.go{color:#1a1a1f}}</style></head><body>
-<p><a href="/">← Prof Says</a></p>
-<nav><a href="/how-to-play.html">How to play</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a></nav>
+<title>How to play · Prof Says</title><meta name="description" content="Rules for Euler's Bingo, Pi's Point Rush and Avogadro's Number, the free class games on Prof Says."><link rel="canonical" href="https://profsays.ca/how-to-play.html"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bitter:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#F3EFE4;--surface:#FAF7EE;--ink:#1B1A17;--muted:#6A6556;--line:#CFC7B0;--yellow:#ffc83d;--pen:#C4321D;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#14201A;--surface:#1B2A22;--ink:#ECE9DA;--muted:#A3AE9F;--line:#34493D;--pen:#FF8A6B;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible","Segoe UI",Verdana,sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left)) 64px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font:800 28px/1 Bitter,Georgia,serif}
+.brand .mark{width:30px;height:30px;color:var(--ink)}.mark .w{fill:var(--yellow)}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px;background:var(--surface)}
+nav a:hover{border-color:var(--ink)}nav a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h1,h2{font-family:Bitter,Georgia,serif;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(34px,9vw,46px);margin:34px 0 8px;font-weight:800}
+.lead{font-size:19px;color:var(--muted);margin:0 0 26px;max-width:36em}
+h2{font-size:22px;margin:0 0 10px;font-weight:700}
+.card{background:var(--surface);border:1px solid var(--ink);border-radius:3px;padding:18px 18px 16px;margin:0 0 16px;box-shadow:3px 3px 0 var(--ink)}
+.card p{margin:0 0 10px}.card p:last-child{margin-bottom:0}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--yellow);color:#1B1A17;border:2px solid var(--ink);font:700 15px Bitter,Georgia,serif}
+.tag{display:inline-block;margin:0 0 6px;padding:2px 9px;border-radius:999px;background:var(--yellow);color:#1B1A17;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.go{display:inline-block;margin-top:6px;padding:13px 22px;border:2px solid var(--ink);border-radius:3px;background:var(--yellow);color:#1B1A17;font-weight:700;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.go:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.mail{display:inline-block;margin-top:2px;font:700 22px Bitter,Georgia,serif;color:var(--ink);overflow-wrap:anywhere}
+a{color:var(--ink)}
+footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+footer a{color:var(--muted)}
+</style></head><body><div class="wrap">
+<div class="top"><a class="brand" href="/" aria-label="Prof Says home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path class="w" d="M16 6H48A10 10 0 0 1 58 16V36A10 10 0 0 1 48 46H29L15 58V46H16A10 10 0 0 1 6 36V16A10 10 0 0 1 16 6Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><g fill="currentColor"><circle cx="24" cy="22" r="4"/><circle cx="40" cy="22" r="4"/></g><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M27.8 22.5Q27.8 29 22 32"/><path d="M43.8 22.5Q43.8 29 38 32"/></g></svg><span>Prof Says</span></a><nav aria-label="Pages"><a href="/how-to-play.html" aria-current="page">How to play</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a></nav></div>
 <h1>How to play</h1>
-<p>Prof Says has three free games you can run with your class. One person starts a game and shares the code or link. Everyone else joins on their phone. No account is needed.</p>
-<h2>Euler's Bingo</h2>
-<ol><li>Pitch things your prof does in lecture.</li><li>Vote for your favorites.</li><li>The host locks the top prompts and deals everyone a shuffled card.</li><li>Tap squares as they happen. First bingo wins.</li></ol>
-<h2>Pi's Point Rush</h2>
-<ol><li>Write words your prof might say before the timer ends.</li><li>Vote to ban the obvious ones.</li><li>In lecture, phones listen for the words and classmates confirm them.</li><li>Each confirmed word scores its letters. Rare words score more, and catching every one earns a bonus.</li></ol>
-<p>Listening is optional. It starts only when you tap the button, and Prof Says never saves audio.</p>
-<h2>Avogadro's Number</h2>
-<ol><li>Pitch and vote on words your prof says.</li><li>The top words get locked in. Guess how many times each is said.</li><li>In lecture, tap + every time you hear one.</li><li>Closest guesses score. Exact is 3, off by 1 is 2, off by 2 is 1.</li></ol>
-<h2>Hosts and admins</h2>
-<p>The person who starts a game is the host. They lock the prompts, deal new rounds and can add admins to help run it. Hosts can remove prompts, messages and people, and can delete the game at any time.</p>
-<h2>Coins</h2>
-<p>You earn play coins from a daily spin and a weekly gift, and spend them on card backdrops. Coins are just for fun and have no cash value.</p>
-<p><a class="go" href="/">Start a game</a></p>
-</body></html>
+<p class="lead">Three free games for your class. One person starts a game and shares the code. Everyone else joins on their phone. No account needed.</p>
+<div class="card"><span class="tag">Game 1</span><h2>Euler's Bingo</h2><ol class="steps"><li>Pitch things your prof does in lecture.</li><li>Vote for your favorites.</li><li>The host locks the top prompts and deals everyone a shuffled card.</li><li>Tap squares as they happen. First bingo wins.</li></ol></div>
+<div class="card"><span class="tag">Game 2</span><h2>Pi's Point Rush</h2><ol class="steps"><li>Write words your prof might say before the timer ends.</li><li>Vote to ban the obvious ones.</li><li>In lecture, phones listen for the words and classmates confirm them.</li><li>Each confirmed word scores its letters. Rare words score more, and catching every one earns a bonus.</li></ol><p style="margin-top:12px;color:var(--muted);font-size:15px">Listening is optional. It starts only when you tap the button, and Prof Says never saves audio.</p></div>
+<div class="card"><span class="tag">Game 3</span><h2>Avogadro's Number</h2><ol class="steps"><li>Pitch and vote on words your prof says.</li><li>The top words get locked in. Guess how many times each is said.</li><li>In lecture, tap + every time you hear one.</li><li>Closest guesses score. Exact is 3, off by 1 is 2, off by 2 is 1.</li></ol></div>
+<div class="card"><h2>Hosts and admins</h2><p>The person who starts a game is the host. They lock the prompts, deal new rounds and can add admins to help run it. Hosts can remove prompts, messages and people, and can delete the game at any time.</p></div>
+<div class="card"><h2>Coins</h2><p>You earn play coins from a daily spin and a weekly gift, and spend them on card backdrops. Coins are just for fun and have no cash value.</p></div>
+<a class="go" href="/">Start a game</a>
+<footer>© 2026 Prof Says. Free class games. Not affiliated with or endorsed by any school or instructor. <a href="/">Back to the games</a></footer>
+</div></body></html>
