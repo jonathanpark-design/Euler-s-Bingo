@@ -419,7 +419,12 @@ button.btn.xdel { flex: 0 0 auto; width: auto; min-width: 40px; padding: 8px 12p
 .pundo { font: inherit; font-size: 12px; font-weight: 600; background: none; border: 1px dashed var(--line); border-radius: 3px; color: var(--muted); padding: 4px 6px; cursor: pointer; }
 .pundo:hover { background: var(--ok-bg); color: var(--ink); }
 .listenbox { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
-.listenbox .linkbtn { font-size: 13px; }
+.listenbox { align-items: stretch; }
+.listenpanel { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px dashed var(--line); border-radius: 3px; background: var(--surface); }
+.listenpanel .note { margin: 0; }
+.listenctl { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.listenctl .note { flex: 1 1 160px; }
+.listenctl .btn.live { background: var(--pen); border-color: var(--pen); color: #fff; }
 .listenlist { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .listenlist label { display: inline-flex; gap: 6px; align-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 4px 10px; font-size: 13px; cursor: pointer; }
 .listenlist label small { color: var(--muted); }
@@ -736,12 +741,15 @@ window.EULER_CONFIG = { url: "https://qicvehmdaxkxtssbqwld.supabase.co", key: "s
       </div>
       <p class="note" id="pitchCount"></p>
       <div class="listenbox" id="listenBox" hidden>
-        <button class="linkbtn" id="listenOpen" type="button">Don't know what to say? Listen to a class</button>
-        <div id="listenPanel" hidden>
-          <p class="note">Sit through a lecture with this on. It counts the words and phrases your prof repeats, then suggests the top ones. Your browser's speech service may process audio. Prof Says never saves it.</p>
-          <div class="actions"><button class="btn primary" id="listenBtn" type="button">Start listening</button><span class="note" id="listenStat"></span></div>
+        <button class="btn" id="listenOpen" type="button" aria-expanded="false">🎙 Don't know what to say? Listen to a class</button>
+        <div class="listenpanel" id="listenPanel" hidden>
+          <p class="note">Leave this open during a lecture. It tallies the words and phrases your prof repeats, then suggests the top ones to pitch. Audio is handled by your browser's speech service and never saved by Prof Says.</p>
+          <div class="listenctl">
+            <button class="btn primary" id="listenBtn" type="button">Start listening</button>
+            <span class="note" id="listenStat" role="status">Tap start, then keep this tab open.</span>
+          </div>
           <ul class="listenlist" id="listenList"></ul>
-          <div class="actions"><button class="btn primary" id="listenAdd" type="button" disabled>Add selected as pitches</button></div>
+          <button class="btn primary" id="listenAdd" type="button" hidden disabled>Add selected as pitches</button>
         </div>
       </div>
       <div class="hostbox" id="hostBox" hidden>
@@ -2865,10 +2873,12 @@ window.EULER_CONFIG = { url: "https://qicvehmdaxkxtssbqwld.supabase.co", key: "s
   /* Bingo: listen to a class and suggest what the prof says most */
   var LSTOP = new Set("the and but for with was were been its this that these those you they them his her their our your what which who when where why how can could would should will does did have has had about into over from not than there here then also just very".split(" "));
   var LKEEP = new Set(["okay", "right", "so", "like", "yeah", "um", "uh", "basically", "actually"]);
-  var lis = { rec: null, on: false, counts: {}, sel: new Set(), last: "" };
+  var lis = { rec: null, on: false, counts: {}, total: 0, sel: new Set(), last: "" };
+  function lisThr() { return lis.total < 800 ? 2 : 3; }
   function lisOk(t) { return t.length >= 4 && !LSTOP.has(t) || LKEEP.has(t); }
   function lisFeed(text) {
     var tk = tokensOf(text);
+    lis.total += tk.length;
     for (var n = 1; n <= 3; n++) {
       for (var i = 0; i + n <= tk.length; i++) {
         var g = tk.slice(i, i + n);
@@ -2881,7 +2891,7 @@ window.EULER_CONFIG = { url: "https://qicvehmdaxkxtssbqwld.supabase.co", key: "s
     }
   }
   function lisSuggestions() {
-    var arr = Object.keys(lis.counts).filter(function (k) { return lis.counts[k] >= 3; }).map(function (k) { return { k: k, c: lis.counts[k], n: k.split(" ").length }; });
+    var arr = Object.keys(lis.counts).filter(function (k) { return lis.counts[k] >= lisThr(); }).map(function (k) { return { k: k, c: lis.counts[k], n: k.split(" ").length }; });
     arr = arr.filter(function (a) {
       if (a.n > 1) return true;
       return !arr.some(function (b) { return b.n > 1 && (" " + b.k + " ").indexOf(" " + a.k + " ") !== -1 && b.c >= a.c * 0.6; });
@@ -2906,13 +2916,17 @@ window.EULER_CONFIG = { url: "https://qicvehmdaxkxtssbqwld.supabase.co", key: "s
       lab.appendChild(cb); lab.appendChild(el("span", "", lisText(a.k))); lab.appendChild(el("small", "", "×" + a.c));
       li.appendChild(lab); ul.appendChild(li);
     });
+    $("listenAdd").hidden = !sug.length;
     $("listenAdd").disabled = !lis.sel.size || !S.canWrite;
-    $("listenStat").textContent = lis.on ? "Listening… " + sug.length + " suggestion" + (sug.length === 1 ? "" : "s") + " so far." : (sug.length ? "Stopped. Pick the ones you want." : "Nothing repeated enough yet. A phrase needs 3 mentions.");
+    var heard = lis.total + " word" + (lis.total === 1 ? "" : "s") + " heard";
+    $("listenStat").textContent = lis.on
+      ? (sug.length ? "Listening… " + heard + ", " + sug.length + " suggestion" + (sug.length === 1 ? "" : "s") + ". Tick the ones you like." : "Listening… " + heard + ". Suggestions appear once something repeats.")
+      : (sug.length ? "Stopped. Tick the ones you want, then add them." : lis.total ? "Stopped. Nothing repeated enough yet. Try again for longer." : "Tap start, then keep this tab open.");
   }
   function lisStop() {
     lis.on = false;
     if (lis.rec) { try { lis.rec.onend = null; lis.rec.stop(); } catch (e) {} lis.rec = null; }
-    $("listenBtn").textContent = "Start listening"; lis.last = ""; lisRender();
+    $("listenBtn").textContent = "Start listening"; $("listenBtn").classList.remove("live"); lis.last = ""; lisRender();
   }
   function lisStart() {
     if (!SR || lis.rec) return;
@@ -2921,10 +2935,10 @@ window.EULER_CONFIG = { url: "https://qicvehmdaxkxtssbqwld.supabase.co", key: "s
       for (var i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) lisFeed(ev.results[i][0].transcript);
       lisRender();
     }, function () { return lis.on; }, function () { lisStop(); setStatus("The microphone is blocked, so listening is off."); });
-    try { r.start(); lis.rec = r; $("listenBtn").textContent = "Stop listening"; $("listenStat").textContent = "Listening…"; } catch (e) { lis.on = false; lis.rec = null; }
+    try { r.start(); lis.rec = r; $("listenBtn").textContent = "Stop listening"; $("listenBtn").classList.add("live"); lis.last = ""; lisRender(); } catch (e) { lis.on = false; lis.rec = null; }
   }
   $("listenBox").hidden = !SR;
-  $("listenOpen").addEventListener("click", function () { var p = $("listenPanel"); p.hidden = !p.hidden; if (p.hidden) lisStop(); else lisRender(); });
+  $("listenOpen").addEventListener("click", function () { var p = $("listenPanel"); p.hidden = !p.hidden; this.setAttribute("aria-expanded", p.hidden ? "false" : "true"); if (p.hidden) lisStop(); else lisRender(); });
   $("listenBtn").addEventListener("click", function () { if (lis.on) lisStop(); else lisStart(); });
   $("listenList").addEventListener("change", function (e) {
     var cb = e.target; if (!cb || cb.type !== "checkbox") return;
